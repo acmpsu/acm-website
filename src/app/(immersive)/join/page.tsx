@@ -35,7 +35,7 @@ export default function JoinPage() {
 
   return (
     <BackdropScene
-      image="/resources/tickets/meadow.png"
+      image="/resources/join/meadow.jpg"
       panelClassName={styles.panel}
     >
       <div className={styles.hero}>

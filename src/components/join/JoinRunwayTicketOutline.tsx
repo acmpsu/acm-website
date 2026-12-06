@@ -16,49 +16,60 @@ type TicketMetrics = {
   nodeHalf: number;
 };
 
-function readLengthPx(el: HTMLElement, cssVar: string, fallbackRem: number): number {
-  const raw = getComputedStyle(el).getPropertyValue(cssVar).trim();
-  const fontSize = parseFloat(getComputedStyle(el).fontSize) || 16;
-  const value = raw || `${fallbackRem}rem`;
-
-  const probe = document.createElement("div");
-  probe.style.position = "absolute";
-  probe.style.visibility = "hidden";
-  probe.style.pointerEvents = "none";
-  probe.style.width = value;
-  el.appendChild(probe);
-  const px = probe.getBoundingClientRect().width;
-  probe.remove();
-
-  return px > 0 ? px : fallbackRem * fontSize;
+/** Custom properties resolve to the authored unit, so px and rem can be converted without a DOM probe. */
+function cssLengthPx(
+  style: CSSStyleDeclaration,
+  fontSize: number,
+  cssVar: string,
+  fallbackPx: number,
+): number {
+  const raw = style.getPropertyValue(cssVar).trim();
+  if (raw.endsWith("px")) {
+    const px = parseFloat(raw);
+    return px > 0 ? px : fallbackPx;
+  }
+  if (raw.endsWith("rem")) {
+    const px = parseFloat(raw) * fontSize;
+    return px > 0 ? px : fallbackPx;
+  }
+  return fallbackPx;
 }
 
-function measureTabCenterY(ticket: HTMLElement, ticketTop: number): number {
-  const stop = ticket.parentElement;
-  const node = stop?.firstElementChild;
-  if (node instanceof HTMLElement) {
-    const nodeRect = node.getBoundingClientRect();
-    return nodeRect.top + nodeRect.height / 2 - ticketTop;
-  }
-  const nodeSize = readLengthPx(ticket, "--runway-node", 2.75);
-  return nodeSize / 2;
+function metricsEqual(a: TicketMetrics, b: TicketMetrics) {
+  return (
+    a.w === b.w &&
+    a.h === b.h &&
+    a.radius === b.radius &&
+    a.triRise === b.triRise &&
+    a.triHalf === b.triHalf &&
+    a.nodeHalf === b.nodeHalf
+  );
 }
 
 function measureTicket(el: HTMLElement): TicketMetrics | null {
   const rect = el.getBoundingClientRect();
   if (rect.width < 1 || rect.height < 1) return null;
 
-  const radius = readLengthPx(document.documentElement, "--ds-radius-md", 0.75);
-  const triRise = readLengthPx(el, "--runway-ptr-rise", 0.52);
-  const triHalf = readLengthPx(el, "--runway-ptr-half", 0.55);
+  const ticketStyle = getComputedStyle(el);
+  const ticketFont = parseFloat(ticketStyle.fontSize) || 16;
+  const rootStyle = getComputedStyle(document.documentElement);
+  const rootFont = parseFloat(rootStyle.fontSize) || 16;
+
+  const node = el.parentElement?.firstElementChild;
+  let nodeHalf =
+    cssLengthPx(ticketStyle, ticketFont, "--runway-node", 2.75 * ticketFont) / 2;
+  if (node instanceof HTMLElement) {
+    const nodeRect = node.getBoundingClientRect();
+    nodeHalf = nodeRect.top + nodeRect.height / 2 - rect.top;
+  }
 
   return {
     w: rect.width,
     h: rect.height,
-    radius,
-    triRise,
-    triHalf,
-    nodeHalf: measureTabCenterY(el, rect.top),
+    radius: cssLengthPx(rootStyle, rootFont, "--ds-radius-md", 12),
+    triRise: cssLengthPx(ticketStyle, ticketFont, "--runway-ptr-rise", 0.52 * ticketFont),
+    triHalf: cssLengthPx(ticketStyle, ticketFont, "--runway-ptr-half", 0.55 * ticketFont),
+    nodeHalf,
   };
 }
 
@@ -169,20 +180,18 @@ export function JoinRunwayTicketOutline() {
     const measure = () => {
       const next = measureTicket(ticket);
       if (!next) return;
-      setMetrics(next);
-      setIsDesktop(mq.matches);
+      setMetrics((prev) => (prev && metricsEqual(prev, next) ? prev : next));
+      setIsDesktop((prev) => (prev === mq.matches ? prev : mq.matches));
     };
 
     measure();
     const ro = new ResizeObserver(measure);
     ro.observe(ticket);
     mq.addEventListener("change", measure);
-    window.addEventListener("resize", measure);
 
     return () => {
       ro.disconnect();
       mq.removeEventListener("change", measure);
-      window.removeEventListener("resize", measure);
     };
   }, []);
 
