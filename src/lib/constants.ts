@@ -22,6 +22,7 @@ export const FOOTER_NAV: NavLink[] = [
   { label: "About ACM", href: "/#about" },
   { label: "Sponsors", href: "/#sponsors" },
   { label: "Events", href: "/events" },
+  { label: "Join the dev team", href: "/join" },
   { label: "Partners", href: "/#partners" },
   { label: "Contact Us", href: "/#contact" },
 ];
