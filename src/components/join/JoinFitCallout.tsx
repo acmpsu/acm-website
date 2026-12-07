@@ -1,9 +1,6 @@
 import { JoinSectionHeading } from "@/components/join/JoinSectionHeading";
 import styles from "@/components/join/join.module.css";
-import {
-  INTERNSHIP_GOOD_FIT,
-  INTERNSHIP_NOT_REQUIRED,
-} from "@/lib/internship";
+import { INTERNSHIP_GOOD_FIT, INTERNSHIP_NOT_REQUIRED } from "@/lib/internship";
 
 export function JoinFitCallout({ title }: { title: string }) {
   return (

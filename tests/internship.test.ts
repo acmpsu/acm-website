@@ -21,8 +21,14 @@ function internshipApplicationDeadlineMs(iso: string) {
 
 test("internship applications stay open through 11:59 PM Eastern on the deadline day", () => {
   const { date } = INTERNSHIP_APPLICATION_DEADLINE;
-  assert.equal(areInternshipApplicationsOpen(easternInstant(date, "23:58")), true);
-  assert.equal(areInternshipApplicationsOpen(easternInstant(date, "23:59")), true);
+  assert.equal(
+    areInternshipApplicationsOpen(easternInstant(date, "23:58")),
+    true,
+  );
+  assert.equal(
+    areInternshipApplicationsOpen(easternInstant(date, "23:59")),
+    true,
+  );
 });
 
 test("internship applications close just after the 11:59 PM Eastern minute", () => {

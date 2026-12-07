@@ -3,8 +3,7 @@
   gap: 1.5rem;
   width: 100%;
   max-width: 1100px;
-  padding: clamp(32px, 5vw, 56px) clamp(20px, 5vw, 72px)
-    clamp(40px, 5vw, 56px);
+  padding: clamp(32px, 5vw, 56px) clamp(20px, 5vw, 72px) clamp(40px, 5vw, 56px);
 }
 
 .rule {
@@ -518,7 +517,9 @@
 }
 
 .runwayStubDay {
-  font: 400 clamp(1.75rem, 4vw, 2.35rem) / 1 var(--font-instrument-serif), serif;
+  font:
+    400 clamp(1.75rem, 4vw, 2.35rem) / 1 var(--font-instrument-serif),
+    serif;
   letter-spacing: -0.02em;
 }
 
@@ -559,7 +560,8 @@
 
 .runwayDetail {
   margin: 0;
-  font: 400 clamp(1.0625rem, 1.1vw, 1.25rem) / 1.35 var(--font-instrument-serif),
+  font:
+    400 clamp(1.0625rem, 1.1vw, 1.25rem) / 1.35 var(--font-instrument-serif),
     serif;
   color: var(--ds-azure-12);
 }

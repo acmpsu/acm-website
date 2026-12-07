@@ -134,9 +134,7 @@ export function SiteNav({ account }: { account: NavAccount | null }) {
   );
 
   return (
-    <header
-      className={styles.header}
-    >
+    <header className={styles.header}>
       <div className={styles.bar}>
         <Link
           href="/"

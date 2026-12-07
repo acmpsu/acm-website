@@ -179,7 +179,10 @@ export const INTERNSHIP_PROGRAM_BEGIN = {
 
 function easternStartMs(boundary: { date: string; time: string }) {
   const iso = easternWallTimeToIso(boundary.date, boundary.time);
-  if (!iso) throw new Error(`Invalid Eastern boundary ${boundary.date} ${boundary.time}`);
+  if (!iso)
+    throw new Error(
+      `Invalid Eastern boundary ${boundary.date} ${boundary.time}`,
+    );
   return new Date(iso).getTime();
 }
 

@@ -60,7 +60,10 @@ export function JoinFaqDetails({ question, children }: JoinFaqDetailsProps) {
       <summary className={styles.faqSummary} onClick={onSummaryClick}>
         {question}
       </summary>
-      <div className={styles.faqAnswerWrap} onTransitionEnd={onWrapTransitionEnd}>
+      <div
+        className={styles.faqAnswerWrap}
+        onTransitionEnd={onWrapTransitionEnd}
+      >
         <div className={styles.faqAnswer}>{children}</div>
       </div>
     </details>

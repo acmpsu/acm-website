@@ -57,7 +57,8 @@ function measureTicket(el: HTMLElement): TicketMetrics | null {
 
   const node = el.parentElement?.firstElementChild;
   let nodeHalf =
-    cssLengthPx(ticketStyle, ticketFont, "--runway-node", 2.75 * ticketFont) / 2;
+    cssLengthPx(ticketStyle, ticketFont, "--runway-node", 2.75 * ticketFont) /
+    2;
   if (node instanceof HTMLElement) {
     const nodeRect = node.getBoundingClientRect();
     nodeHalf = nodeRect.top + nodeRect.height / 2 - rect.top;
@@ -67,8 +68,18 @@ function measureTicket(el: HTMLElement): TicketMetrics | null {
     w: rect.width,
     h: rect.height,
     radius: cssLengthPx(rootStyle, rootFont, "--ds-radius-md", 12),
-    triRise: cssLengthPx(ticketStyle, ticketFont, "--runway-ptr-rise", 0.52 * ticketFont),
-    triHalf: cssLengthPx(ticketStyle, ticketFont, "--runway-ptr-half", 0.55 * ticketFont),
+    triRise: cssLengthPx(
+      ticketStyle,
+      ticketFont,
+      "--runway-ptr-rise",
+      0.52 * ticketFont,
+    ),
+    triHalf: cssLengthPx(
+      ticketStyle,
+      ticketFont,
+      "--runway-ptr-half",
+      0.55 * ticketFont,
+    ),
     nodeHalf,
   };
 }
