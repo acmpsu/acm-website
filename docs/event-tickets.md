@@ -9,10 +9,11 @@ attendance writes, or admission checks in this feature.
 
 ## Set up Supabase
 
-Run `supabase/schema.sql`, followed by the migrations in filename order:
+Apply `supabase/migrations/` in filename order. The relevant files are:
 
-1. `202610280001_officer_event_mcp.sql` (the calendar/MCP work in PR #41).
-2. `202610280002_event_tickets.sql` (this feature).
+1. `202610270001_base_schema.sql` (profiles, events, attendance).
+2. `202610280001_officer_event_mcp.sql` (the calendar/MCP work in PR #41).
+3. `202610280002_event_tickets.sql` (this feature).
 
 Use the existing project-local `.env.local` configuration:
 

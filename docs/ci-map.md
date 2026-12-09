@@ -84,7 +84,7 @@ flowchart RL
     B4["Type error in src"] --> TYP
     B5["Type error inside tests<br/>build will NOT catch this"] --> TYP
     B6["Broken ticket, sponsor<br/>or MCP logic"] --> TST
-    B7["Broken RLS policy<br/>in schema.sql"] --> TST
+    B7["Broken RLS policy<br/>in the base schema"] --> TST
     B8["Missing 'use client'"] --> BLD
     B9["Prerender crash<br/>tsc will NOT catch this"] --> BLD
     B10["Import casing wrong<br/>works on Mac, dies on Linux"] --> BLD
@@ -298,7 +298,7 @@ npm run build          # the build workflow
 
 `--max-warnings=0` lives in `package.json`, not in CI, so local and CI strictness can't
 drift. Tests need no secrets: PGlite runs Postgres in-process and loads
-`supabase/schema.sql` plus the migrations to exercise real RLS policies.
+`supabase/migrations/` (base schema first) to exercise real RLS policies.
 
 Run one on GitHub without a new commit: **Actions → workflow → Run workflow**, or
 `gh workflow run lint.yml`. The button appears only once the workflow is on `main`.

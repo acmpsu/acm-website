@@ -18,7 +18,10 @@ test("event RSVPs and private tickets use the real Postgres lifecycle and polici
       alter default privileges in schema public grant all on tables to anon, authenticated;`);
     await db.exec(
       await readFile(
-        new URL("../supabase/schema.sql", import.meta.url),
+        new URL(
+          "../supabase/migrations/202610270001_base_schema.sql",
+          import.meta.url,
+        ),
         "utf8",
       ),
     );

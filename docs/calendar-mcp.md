@@ -7,9 +7,10 @@ This is issue #37's calendar workflow; member boarding tickets (#38) are separat
 
 ## Enable the backend
 
-1. Create a Supabase project. Run `supabase/schema.sql` in its SQL editor, then
-   `supabase/migrations/202610280001_officer_event_mcp.sql`. The migration is
-   additive and re-runnable. Always apply it after the base schema.
+1. Create a Supabase project and apply every file in `supabase/migrations/` in
+   filename order (`supabase db push`, or paste each into the SQL editor). The
+   first file, `202610270001_base_schema.sql`, is the base schema. Every
+   migration is additive and re-runnable.
 2. Add these values to an untracked `.env.local` in this project:
 
    ```dotenv

@@ -16,7 +16,10 @@ test("sponsor inquiries are insert-only for visitors and readable only by office
       alter default privileges in schema public grant all on tables to anon, authenticated;`);
     await db.exec(
       await readFile(
-        new URL("../supabase/schema.sql", import.meta.url),
+        new URL(
+          "../supabase/migrations/202610270001_base_schema.sql",
+          import.meta.url,
+        ),
         "utf8",
       ),
     );

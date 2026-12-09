@@ -19,7 +19,7 @@ test("officer event management RPCs, guards and cancellation", async (t) => {
       create function auth.uid() returns uuid language sql stable as $$ select nullif(current_setting('request.jwt.claim.sub', true), '')::uuid; $$;
       grant usage on schema public, auth to anon, authenticated;
       alter default privileges in schema public grant all on tables to anon, authenticated;`);
-    await db.exec(await sql("schema.sql"));
+    await db.exec(await sql("migrations/202610270001_base_schema.sql"));
     await db.query(
       "insert into auth.users(id,email) values($1,'member@example.test'),($2,'walkin@example.test'),($3,'officer@example.test')",
       [member, walkIn, officer],
