@@ -6,7 +6,7 @@ import { COMMITTEES } from "@/lib/constants";
 import { createClient } from "@/lib/supabase/server";
 import { isSupabaseConfigured } from "@/lib/supabase/env";
 
-import { CheckInForm, CreateEventForm, ProfileForm } from "./DashboardForms";
+import { CheckInForm, ProfileForm } from "./DashboardForms";
 import { toggleCommittee } from "./actions";
 
 export const metadata = { title: "My membership — Penn State ACM" };
@@ -147,21 +147,34 @@ export default async function DashboardPage() {
       </section>
 
       {profile?.is_officer ? (
-        <section id="create-event">
+        <section id="manage-events">
           <h2 className="mb-2 text-[18px] font-semibold text-[var(--navy-dk)]">
-            Add calendar event
+            Events
           </h2>
           <p className="mb-6 text-[15px] leading-[1.75] text-[var(--slate)]">
-            Officers can publish events to the public calendar. Members will use
-            the check-in code at the event
+            Add, edit and cancel events, see who RSVP’d, check people in and
+            export attendance
           </p>
-          <CreateEventForm />
-          <Link
-            href="/dashboard/agents"
-            className="mt-6 inline-flex min-h-11 items-center text-sm font-semibold text-[var(--navy)] underline"
-          >
-            Connect calendar assistant
-          </Link>
+          <div className="flex flex-wrap gap-x-6">
+            <Link
+              href="/dashboard/events"
+              className="inline-flex min-h-11 items-center text-sm font-semibold text-[var(--navy)] underline"
+            >
+              Manage events
+            </Link>
+            <Link
+              href="/dashboard/events/new"
+              className="inline-flex min-h-11 items-center text-sm font-semibold text-[var(--navy)] underline"
+            >
+              Add an event
+            </Link>
+            <Link
+              href="/dashboard/agents"
+              className="inline-flex min-h-11 items-center text-sm font-semibold text-[var(--navy)] underline"
+            >
+              Connect calendar assistant
+            </Link>
+          </div>
         </section>
       ) : null}
 

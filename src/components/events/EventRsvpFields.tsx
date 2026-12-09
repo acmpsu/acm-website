@@ -1,17 +1,37 @@
+"use client";
+
+import { useState } from "react";
+import { TriangleAlert } from "lucide-react";
+
+import styles from "@/components/officer/officer.module.css";
+
+export type RsvpDefaults = {
+  description: string;
+  capacity: string;
+  rsvpClosesAt: string;
+  rsvpEnabled: boolean;
+};
+
+/**
+ * RSVP settings shared by the officer create and edit forms. On edit,
+ * `confirmedCount` warns before capacity drops below the people already going;
+ * the database rejects that change either way.
+ */
 export function EventRsvpFields({
-  fieldClass,
-  labelClass,
+  defaults,
+  confirmedCount = 0,
 }: {
-  fieldClass: string;
-  labelClass: string;
+  defaults?: RsvpDefaults;
+  confirmedCount?: number;
 }) {
+  const [capacity, setCapacity] = useState(defaults?.capacity ?? "");
+  const tooSmall =
+    capacity !== "" && confirmedCount > 0 && Number(capacity) < confirmedCount;
   return (
-    <fieldset className="space-y-4 rounded-xl border border-[var(--border)] p-4">
-      <legend className="px-2 text-sm font-semibold text-[var(--navy-dk)]">
-        Event invitations &amp; RSVPs
-      </legend>
+    <fieldset className={styles.fieldset}>
+      <legend>Invitation and RSVPs</legend>
       <div>
-        <label htmlFor="event_description" className={labelClass}>
+        <label htmlFor="event_description" className={styles.label}>
           Invitation / flight notes
         </label>
         <textarea
@@ -19,39 +39,60 @@ export function EventRsvpFields({
           name="description"
           maxLength={2000}
           rows={4}
-          className={`${fieldClass} min-h-32 py-3`}
+          defaultValue={defaults?.description}
+          className={styles.field}
         />
       </div>
       <div>
-        <label htmlFor="event_capacity" className={labelClass}>
-          Capacity (leave blank for unlimited)
+        <label htmlFor="event_capacity" className={styles.label}>
+          Capacity
         </label>
         <input
           id="event_capacity"
           name="capacity"
           type="number"
-          min={1}
+          inputMode="numeric"
+          min={Math.max(1, confirmedCount)}
           max={100000}
-          className={fieldClass}
+          value={capacity}
+          onChange={(event) => setCapacity(event.target.value)}
+          aria-describedby="event_capacity_hint"
+          className={styles.field}
         />
+        <p id="event_capacity_hint" className={styles.hint}>
+          Leave blank for unlimited.
+          {confirmedCount > 0 ? ` ${confirmedCount} confirmed so far.` : ""}
+        </p>
+        {tooSmall ? (
+          <p role="alert" className={styles.warning}>
+            <TriangleAlert aria-hidden="true" size={18} />
+            {confirmedCount} people already RSVP’d. Capacity can’t go below
+            that.
+          </p>
+        ) : null}
       </div>
       <div>
-        <label htmlFor="event_rsvp_close" className={labelClass}>
-          RSVP deadline (Eastern; defaults to event start)
+        <label htmlFor="event_rsvp_close" className={styles.label}>
+          RSVP deadline
         </label>
         <input
           id="event_rsvp_close"
           name="rsvp_closes_at"
           type="datetime-local"
-          className={fieldClass}
+          defaultValue={defaults?.rsvpClosesAt}
+          aria-describedby="event_rsvp_close_hint"
+          className={styles.field}
         />
+        <p id="event_rsvp_close_hint" className={styles.hint}>
+          Eastern time. Leave blank to close RSVPs when the event starts.
+        </p>
       </div>
-      <label className="flex min-h-11 items-center gap-3 text-sm text-[var(--navy-dk)]">
+      <label className={styles.checkRow}>
         <input
           type="checkbox"
           name="rsvp_enabled"
-          defaultChecked
-          className="h-6 w-6 accent-[var(--navy)]"
+          defaultChecked={defaults?.rsvpEnabled ?? true}
+          className={styles.check}
         />
         Allow RSVPs
       </label>

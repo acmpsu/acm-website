@@ -8,6 +8,7 @@ export type CalendarEvent = {
   time: string;
   location: string;
   category: EventCategory | null;
+  cancelled: boolean;
 };
 
 export const categoryStyles: Record<

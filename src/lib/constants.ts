@@ -67,6 +67,9 @@ export type Committee = {
 };
 
 // Pane order, palettes and sample projects follow the Committees frame (478:597) in Figma.
+// The ids are also hard-coded in the SQL check inside agent_create_event
+// (supabase/migrations/202610290001_committee_roster.sql). Changing an id needs a
+// new migration; tests/committeeIds.test.ts fails if the two lists drift apart.
 export const COMMITTEES: Committee[] = [
   {
     id: "acm-icpc",

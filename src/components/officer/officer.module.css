@@ -1,0 +1,330 @@
+/* Officer event tools (/dashboard/events). Values come from the --ds-* tokens. */
+
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-gap-lg);
+  color: var(--ds-azure-12);
+  font-family: var(--ds-font-body);
+}
+
+.backLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--ds-azure-38);
+  font: 500 15px / 1.5 var(--ds-font-body);
+  text-decoration: none;
+}
+.backLink:hover {
+  text-decoration: underline;
+}
+.backLink:focus-visible,
+.link:focus-visible,
+.field:focus-visible,
+.check:focus-visible {
+  outline: 2px solid var(--ds-azure-12);
+  outline-offset: 2px;
+}
+
+.link {
+  color: var(--ds-azure-38);
+  font-weight: 600;
+  text-decoration: none;
+}
+.link:hover {
+  text-decoration: underline;
+}
+
+.headerRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--ds-gap-md);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ds-gap-sm);
+}
+
+.sectionTitle {
+  margin-bottom: var(--ds-gap-sm);
+  font: 400 clamp(2.25rem, 2.5vw, 3rem) / 1.2 var(--ds-font-display);
+  letter-spacing: var(--ds-type-section-tracking);
+}
+
+.sectionIntro {
+  max-width: 62ch;
+  margin-bottom: var(--ds-gap-md);
+  color: var(--ds-azure-25);
+  font: var(--ds-type-body);
+}
+
+.panel {
+  padding: var(--ds-gap-md);
+  border-radius: var(--ds-radius-xl);
+  background: var(--ds-grey-95);
+}
+
+.meta {
+  color: var(--ds-azure-25);
+  font: var(--ds-type-body);
+}
+
+.eyebrow {
+  color: var(--ds-azure-36);
+  font: 400 12px / 1.5 var(--ds-font-mono);
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+/* ===== Status pills: text plus colour, never colour alone ===== */
+.status {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 10px;
+  border-radius: var(--ds-radius-pill);
+  font: 400 12px / 1.6 var(--ds-font-mono);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.upcoming {
+  background: var(--ds-grey-95-2);
+  color: var(--ds-azure-25);
+}
+.past {
+  background: #fff;
+  color: var(--ds-azure-36);
+  border: 1px solid var(--ds-grey-92);
+}
+.cancelled {
+  background: #ffe4e6;
+  color: #9f1239;
+}
+
+/* ===== Stats ===== */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: var(--ds-gap-sm);
+}
+.stat {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 16px 20px;
+  border-radius: var(--ds-radius-lg);
+  background: var(--ds-grey-95);
+}
+.stat dt {
+  color: var(--ds-azure-36);
+  font: 400 12px / 1.5 var(--ds-font-mono);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+.stat dd {
+  font: 400 clamp(1.75rem, 2vw, 2.5rem) / 1.2 var(--ds-font-display);
+}
+
+/* ===== Forms ===== */
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  max-width: 640px;
+}
+.grid2,
+.grid3 {
+  display: grid;
+  gap: 20px;
+}
+@media (min-width: 640px) {
+  .grid2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .grid3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+.label {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--ds-azure-12);
+  font: 600 14px / 1.5 var(--ds-font-body);
+}
+.hint {
+  margin-top: 6px;
+  color: var(--ds-azure-36);
+  font: 400 14px / 1.5 var(--ds-font-body);
+}
+.field {
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid var(--ds-azure-36);
+  border-radius: var(--ds-radius-md);
+  background: #fff;
+  color: var(--ds-azure-12);
+  font: 400 16px / 1.5 var(--ds-font-body);
+}
+textarea.field {
+  min-height: 8rem;
+}
+.fieldset {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 20px;
+  border: 1px solid var(--ds-grey-92);
+  border-radius: var(--ds-radius-lg);
+}
+.fieldset legend {
+  padding-inline: 8px;
+  font: 600 15px / 1.5 var(--ds-font-body);
+}
+.checkRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  font: 400 16px / 1.5 var(--ds-font-body);
+}
+.check {
+  width: 24px;
+  height: 24px;
+  accent-color: var(--ds-azure-38);
+}
+.error,
+.warning,
+.success {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  font: 500 14px / 1.5 var(--ds-font-body);
+}
+.error {
+  color: #e11d48;
+}
+.warning {
+  color: #92400e;
+}
+.success {
+  color: #047857;
+}
+
+/* ===== Filter bar ===== */
+.filters {
+  display: grid;
+  gap: var(--ds-gap-sm);
+  align-items: end;
+}
+@media (min-width: 768px) {
+  .filters {
+    grid-template-columns: 2fr repeat(3, minmax(0, 1fr)) auto;
+  }
+}
+
+/* ===== Tables: scroll sideways inside their box, never the page ===== */
+.tableWrap {
+  overflow-x: auto;
+  border: 1px solid var(--ds-grey-92);
+  border-radius: var(--ds-radius-lg);
+  background: #fff;
+}
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font: 400 15px / 1.5 var(--ds-font-body);
+}
+.table th,
+.table td {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--ds-grey-92);
+  text-align: left;
+  vertical-align: middle;
+}
+.table thead th {
+  color: var(--ds-azure-36);
+  font: 400 12px / 1.5 var(--ds-font-mono);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.table tbody tr:last-child > * {
+  border-bottom: 0;
+}
+.table .numeric {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.muted {
+  color: var(--ds-azure-36);
+}
+.nowrap {
+  white-space: nowrap;
+}
+
+/* ===== Check-in code ===== */
+.code {
+  font: 400 clamp(2rem, 3vw, 3rem) / 1.2 var(--ds-font-mono);
+  letter-spacing: 0.06em;
+  overflow-wrap: anywhere;
+}
+
+/* ===== Confirmation dialog ===== */
+.dialog {
+  width: min(480px, calc(100vw - 32px));
+  padding: var(--ds-gap-md);
+  border: 0;
+  border-radius: var(--ds-radius-xl);
+  background: #fff;
+  color: var(--ds-azure-12);
+  box-shadow: var(--ds-shadow-panel);
+}
+.dialog::backdrop {
+  background: rgb(0 36 63 / 0.45);
+}
+.dialogTitle {
+  margin-bottom: var(--ds-gap-sm);
+  font: 400 2rem / 1.2 var(--ds-font-display);
+}
+
+/* ===== Presenter mode: readable from the back of a lecture hall ===== */
+.presenter {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--ds-gap-md);
+  min-height: 100vh;
+  padding: var(--ds-gap-lg) 16px;
+  background: var(--ds-azure-16);
+  color: var(--ds-on-dark);
+  text-align: center;
+}
+.presenterTitle {
+  font: var(--ds-type-section);
+}
+.presenterCode {
+  font: 700 clamp(3.5rem, 13vw, 14rem) / 1 var(--ds-font-mono);
+  letter-spacing: 0.04em;
+  color: #fff;
+  overflow-wrap: anywhere;
+}
+.presenterHint {
+  font: 400 clamp(1.25rem, 2vw, 2.25rem) / 1.4 var(--ds-font-body);
+}
+.presenterHint strong {
+  color: var(--ds-azure-75);
+}
+.presenterExit {
+  position: fixed;
+  top: 16px;
+  left: 16px;
+}

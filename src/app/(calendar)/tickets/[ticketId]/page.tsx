@@ -24,9 +24,11 @@ export default async function TicketPage({
   return (
     <TicketBackdrop>
       <h1 className={styles.sceneHeading}>
-        {ticket.status === "cancelled"
-          ? "Your RSVP has been cancelled."
-          : "You’re on the list. Here’s your boarding pass."}
+        {ticket.event.cancelled_at
+          ? "This event has been cancelled. Sorry for the change of plans."
+          : ticket.status === "cancelled"
+            ? "Your RSVP has been cancelled."
+            : "You’re on the list. Here’s your boarding pass."}
       </h1>
       <BoardingPass ticket={ticket} />
       <TicketControls ticket={ticket} />

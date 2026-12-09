@@ -11,7 +11,8 @@ export function ticketBucket(
   ticket: TicketSummary,
   now: number,
 ): Exclude<CollectionTab, "all"> {
-  if (ticket.status === "cancelled") return "cancelled";
+  if (ticket.status === "cancelled" || ticket.event.cancelled_at)
+    return "cancelled";
   return Date.parse(ticket.event.ends_at ?? ticket.event.starts_at) > now
     ? "upcoming"
     : "past";

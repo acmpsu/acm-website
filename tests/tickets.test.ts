@@ -24,6 +24,7 @@ const event: TicketEvent = {
   rsvp_enabled: true,
   capacity: null,
   rsvp_closes_at: null,
+  cancelled_at: null,
 };
 
 test("ticket and event models reject malformed database responses", () => {
@@ -71,6 +72,17 @@ test("RSVP readiness and ticket status reflect database fields and lifecycle", (
       Date.parse(event.ends_at!) + 1,
     ),
     "Past event",
+  );
+  const cancelledEvent = { ...event, cancelled_at: "2026-11-01T12:00:00Z" };
+  assert.equal(registrationOpen(cancelledEvent, before), false);
+  for (const status of ["confirmed", "cancelled"] as const)
+    assert.equal(
+      ticketStatus({ event: cancelledEvent, status }, before),
+      "Event cancelled",
+    );
+  assert.equal(
+    ticketError("PT409", "This event was cancelled"),
+    "This event was cancelled.",
   );
 });
 test("blank states contain no invented dates; real ticket times are Eastern", () => {

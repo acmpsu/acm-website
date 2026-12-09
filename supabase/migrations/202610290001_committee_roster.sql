@@ -1,5 +1,6 @@
 -- Committee roster from the 2026–27 Figma: Hackathon (acm-hack) is retired and
--- Dev (acm-dev) joins. Keep this list in sync with COMMITTEES in src/lib/constants.ts.
+-- Dev (acm-dev) joins. Keep this list in sync with COMMITTEES in src/lib/constants.ts;
+-- tests/committeeIds.test.ts fails if they drift apart.
 -- Existing acm-hack memberships and event tags are left in place.
 
 create or replace function public.agent_create_event(p_token text, p_event jsonb)

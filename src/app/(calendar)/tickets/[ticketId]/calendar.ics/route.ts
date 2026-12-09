@@ -29,9 +29,15 @@ export async function GET(
       { status, headers },
     );
   }
-  if (ticketStatus(result.ticket, Date.now()) === "Cancelled")
+  const status = ticketStatus(result.ticket, Date.now());
+  if (status === "Cancelled" || status === "Event cancelled")
     return Response.json(
-      { error: "This RSVP has been cancelled." },
+      {
+        error:
+          status === "Cancelled"
+            ? "This RSVP has been cancelled."
+            : "This event has been cancelled.",
+      },
       { status: 410, headers },
     );
   return new Response(calendarFile(result.ticket), {

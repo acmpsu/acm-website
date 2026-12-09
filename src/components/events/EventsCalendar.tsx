@@ -101,17 +101,23 @@ function EventDayView({
                   <h4 className="font-semibold text-[var(--navy-dk)]">
                     <Link
                       href={`/events/${event.id}`}
-                      className="underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-[var(--navy)]"
+                      className={`underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-[var(--navy)] ${event.cancelled ? "line-through" : ""}`}
                     >
                       {event.title}
                     </Link>
                   </h4>
-                  {styles && (
-                    <span
-                      className={`rounded-full px-2 py-1 text-xs font-medium ${styles.badge}`}
-                    >
-                      {styles.label}
+                  {event.cancelled ? (
+                    <span className="rounded-full bg-rose-100 px-2 py-1 text-xs font-semibold text-rose-800">
+                      Cancelled
                     </span>
+                  ) : (
+                    styles && (
+                      <span
+                        className={`rounded-full px-2 py-1 text-xs font-medium ${styles.badge}`}
+                      >
+                        {styles.label}
+                      </span>
+                    )
                   )}
                 </div>
                 <div className="space-y-1 text-[14px] text-[var(--slate)]">
@@ -121,7 +127,9 @@ function EventDayView({
                     href={`/events/${event.id}`}
                     className="inline-flex min-h-11 items-center font-semibold text-[var(--navy)] underline"
                   >
-                    View invitation &amp; RSVP →
+                    {event.cancelled
+                      ? "View details →"
+                      : "View invitation & RSVP →"}
                   </Link>
                 </div>
               </div>
@@ -332,7 +340,9 @@ export function EventsCalendar({ events }: { events: CalendarEvent[] }) {
                           <span
                             className={`h-1.5 w-1.5 shrink-0 rounded-full ${event.category ? categoryStyles[event.category].dot : "bg-[var(--navy-lt)]"}`}
                           />
-                          <span className="hidden truncate sm:inline">
+                          <span
+                            className={`hidden truncate sm:inline ${event.cancelled ? "line-through" : ""}`}
+                          >
                             {event.title}
                           </span>
                         </span>
