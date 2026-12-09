@@ -13,6 +13,10 @@ export const PRIMARY_NAV: NavLink[] = [
 /** Right-hand pills on desktop (the Committees dropdown sits between them). */
 export const EVENTS_LINK: NavLink = { label: "Events", href: "/events" };
 export const MEET_US_LINK: NavLink = { label: "Meet Us", href: "/meet-us" };
+export const JOIN_LINK: NavLink = {
+  label: "Apply",
+  href: "/join",
+};
 export const SPONSOR_US_LINK: NavLink = {
   label: "Sponsor us",
   href: "/sponsor",
@@ -22,6 +26,7 @@ export const FOOTER_NAV: NavLink[] = [
   { label: "About ACM", href: "/#about" },
   { label: "Sponsors", href: "/#sponsors" },
   { label: "Events", href: "/events" },
+  JOIN_LINK,
   { label: "Partners", href: "/#partners" },
   { label: "Contact Us", href: "/#contact" },
 ];

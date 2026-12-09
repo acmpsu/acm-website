@@ -13,6 +13,7 @@ import { IconButton } from "@/components/ui/IconButton";
 import {
   COMMITTEES,
   EVENTS_LINK,
+  JOIN_LINK,
   MEET_US_LINK,
   PRIMARY_NAV,
   SPONSOR_US_LINK,
@@ -133,9 +134,7 @@ export function SiteNav({ account }: { account: NavAccount | null }) {
   );
 
   return (
-    <header
-      className={styles.header}
-    >
+    <header className={styles.header}>
       <div className={styles.bar}>
         <Link
           href="/"
@@ -183,6 +182,13 @@ export function SiteNav({ account }: { account: NavAccount | null }) {
             aria-current={current(MEET_US_LINK.href)}
           >
             {MEET_US_LINK.label}
+          </Button>
+          <Button
+            variant="pill"
+            href={JOIN_LINK.href}
+            aria-current={current(JOIN_LINK.href)}
+          >
+            {JOIN_LINK.label}
           </Button>
           <CommitteesMenu />
           <Button
@@ -244,7 +250,13 @@ export function SiteNav({ account }: { account: NavAccount | null }) {
               <nav aria-label="Site">
                 {sheetLinks(
                   "Explore",
-                  [...PRIMARY_NAV, EVENTS_LINK, MEET_US_LINK, SPONSOR_US_LINK],
+                  [
+                    ...PRIMARY_NAV,
+                    EVENTS_LINK,
+                    MEET_US_LINK,
+                    JOIN_LINK,
+                    SPONSOR_US_LINK,
+                  ],
                   true,
                 )}
                 {sheetLinks(
