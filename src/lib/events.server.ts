@@ -14,6 +14,7 @@ type EventRow = {
   ends_at: string | null;
   location: string | null;
   category: string | null;
+  cancelled_at: string | null;
 };
 
 function easternDate(iso: string) {
@@ -53,6 +54,7 @@ function toCalendarEvent(row: EventRow): CalendarEvent {
     time: formatTime(row.starts_at, row.ends_at),
     location: row.location?.trim() || "TBA",
     category: parseCategory(row.category),
+    cancelled: row.cancelled_at !== null,
   };
 }
 
@@ -67,7 +69,7 @@ export async function getCalendarEvents(): Promise<CalendarResult> {
   const supabase = await createClient();
   const { data, error } = await supabase
     .from("events")
-    .select("id, title, starts_at, ends_at, location, category")
+    .select("id, title, starts_at, ends_at, location, category, cancelled_at")
     .order("starts_at", { ascending: true })
     .returns<EventRow[]>();
 

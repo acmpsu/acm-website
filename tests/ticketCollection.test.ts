@@ -63,4 +63,8 @@ test("ongoing events stay upcoming until the end; cancellation takes precedence"
   assert.equal(ticketBucket(ticket, now + 1000), "past");
   ticket.status = "cancelled";
   assert.equal(ticketBucket(ticket, now), "cancelled");
+  // A confirmed ticket to an event officers cancelled is also filed as cancelled.
+  ticket.status = "confirmed";
+  ticket.event.cancelled_at = new Date(now - 5000).toISOString();
+  assert.equal(ticketBucket(ticket, now), "cancelled");
 });

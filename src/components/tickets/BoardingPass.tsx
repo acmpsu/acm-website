@@ -126,7 +126,11 @@ export function BoardingPass({
           </span>
           {ticket ? (
             <StampSeal
-              label={ticket.status === "cancelled" ? "VOID" : "RSVP"}
+              label={
+                ticket.status === "cancelled" || ticket.event.cancelled_at
+                  ? "VOID"
+                  : "RSVP"
+              }
               date={labels.date}
             />
           ) : null}

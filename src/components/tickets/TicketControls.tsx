@@ -15,7 +15,11 @@ export function TicketControls({ ticket }: { ticket: MemberTicket }) {
   return (
     <div className={styles.controls}>
       <div className={styles.actions}>
-        {ticket.status === "confirmed" ? (
+        {ticket.event.cancelled_at ? (
+          <Link href="/events" className={styles.primary}>
+            Browse events
+          </Link>
+        ) : ticket.status === "confirmed" ? (
           <details
             className={styles.calendarMenu}
             onKeyDown={(event) => {
@@ -53,6 +57,7 @@ export function TicketControls({ ticket }: { ticket: MemberTicket }) {
         </Link>
       </div>
       {ticket.status === "confirmed" &&
+        !ticket.event.cancelled_at &&
         Date.parse(ticket.event.starts_at) > now &&
         (!confirm ? (
           <button

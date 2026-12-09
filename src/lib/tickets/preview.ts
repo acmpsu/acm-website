@@ -34,6 +34,7 @@ export function previewCollection(now = Date.now()) {
           rsvp_enabled: false,
           rsvp_closes_at: null,
           capacity: null,
+          cancelled_at: null,
         },
         member: {
           fullName: null,

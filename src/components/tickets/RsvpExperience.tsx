@@ -33,9 +33,11 @@ export function RsvpExperience({
   return (
     <div className={styles.experience}>
       <h1 className={styles.sceneHeading}>
-        {existingTicketId
-          ? "Your next stop is reserved."
-          : "Your boarding pass is here. Stamp the ticket to get started."}
+        {event.cancelled_at
+          ? "This event has been cancelled."
+          : existingTicketId
+            ? "Your next stop is reserved."
+            : "Your boarding pass is here. Stamp the ticket to get started."}
       </h1>
       {!stamped && !existingTicketId ? (
         <BoardingPass
@@ -92,7 +94,9 @@ export function RsvpExperience({
                       ? "Reserving your spot…"
                       : open
                         ? "Yes, I’ll be there"
-                        : "Registration closed"}
+                        : event.cancelled_at
+                          ? "Event cancelled"
+                          : "Registration closed"}
                   </button>
                 </form>
               )}
@@ -105,8 +109,16 @@ export function RsvpExperience({
                 {state.error}
               </p>
             )}
-            {!open && !existingTicketId && (
-              <p role="status">Registration for this event is closed.</p>
+            {event.cancelled_at ? (
+              <p role="status">
+                This event has been cancelled. Check the calendar for other
+                events.
+              </p>
+            ) : (
+              !open &&
+              !existingTicketId && (
+                <p role="status">Registration for this event is closed.</p>
+              )
             )}
             <p className={styles.finePrint}>
               Stamping marks the invitation as seen. Your place is reserved only

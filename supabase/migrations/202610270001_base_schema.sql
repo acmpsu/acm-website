@@ -1,5 +1,6 @@
--- Penn State ACM — membership schema.
--- Run in the Supabase SQL editor (Dashboard → SQL Editor → New query).
+-- Penn State ACM — base membership schema. The first migration: every later
+-- file in supabase/migrations builds on these tables, and Supabase preview
+-- branches apply the folder in filename order to an empty database.
 -- Safe to re-run: policies are dropped and recreated.
 
 -- ---------------------------------------------------------------------------

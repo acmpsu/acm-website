@@ -1,4 +1,4 @@
--- Run after supabase/schema.sql. Re-runnable, additive migration.
+-- Run after 202610270001_base_schema.sql. Re-runnable, additive migration.
 -- A self-update policy is not a column permission: prevent self-promotion.
 revoke update on public.profiles from public, anon, authenticated;
 grant update (full_name, major, grad_year) on public.profiles to authenticated;

@@ -14,7 +14,7 @@ import {
 } from "./contracts";
 
 export const EVENT_FIELDS =
-  "id, title, starts_at, ends_at, location, category, committee_id, description, rsvp_enabled, rsvp_closes_at, capacity";
+  "id, title, starts_at, ends_at, location, category, committee_id, description, rsvp_enabled, rsvp_closes_at, capacity, cancelled_at";
 export const REGISTRATION_FIELDS =
   "id, event_id, ticket_number, status, issued_at";
 
@@ -152,7 +152,7 @@ export async function listOwnTickets(): Promise<{
       const { data, error } = await client
         .from("event_registrations")
         .select(
-          "id, event_id, ticket_number, status, event:events(title, starts_at, ends_at, location, category, committee_id)",
+          "id, event_id, ticket_number, status, event:events(title, starts_at, ends_at, location, category, committee_id, cancelled_at)",
         )
         .eq("profile_id", user.id)
         .order("issued_at", { ascending: false })

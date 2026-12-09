@@ -40,7 +40,10 @@ test("actual Postgres policies and RPCs enforce officer-only, scoped, idempotent
       alter default privileges in schema public grant all on tables to anon, authenticated;
     `);
     const schema = await readFile(
-      new URL("../supabase/schema.sql", import.meta.url),
+      new URL(
+        "../supabase/migrations/202610270001_base_schema.sql",
+        import.meta.url,
+      ),
       "utf8",
     );
     const migration = await readFile(

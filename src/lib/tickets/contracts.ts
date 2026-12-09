@@ -14,6 +14,7 @@ export const eventSchema = z.object({
   rsvp_enabled: z.boolean(),
   rsvp_closes_at: z.string().datetime({ offset: true }).nullable(),
   capacity: z.number().int().positive().nullable(),
+  cancelled_at: z.string().datetime({ offset: true }).nullable(),
 });
 export type TicketEvent = z.infer<typeof eventSchema>;
 export const registrationSchema = z.object({
@@ -53,6 +54,7 @@ export const ticketSummarySchema = registrationSchema
       location: true,
       category: true,
       committee_id: true,
+      cancelled_at: true,
     }),
   });
 export type TicketSummary = z.infer<typeof ticketSummarySchema>;
@@ -60,6 +62,7 @@ export type TicketActionState = { error?: string; message?: string };
 
 export function registrationOpen(event: TicketEvent, now: number) {
   return (
+    !event.cancelled_at &&
     event.rsvp_enabled &&
     now < Date.parse(event.rsvp_closes_at ?? event.starts_at)
   );
@@ -68,6 +71,7 @@ export function ticketStatus(
   ticket: Pick<MemberTicket, "status" | "event">,
   now: number,
 ) {
+  if (ticket.event.cancelled_at) return "Event cancelled";
   if (ticket.status === "cancelled") return "Cancelled";
   if (now >= Date.parse(ticket.event.ends_at ?? ticket.event.starts_at))
     return "Past event";
@@ -85,6 +89,7 @@ export function ticketError(code?: string, message?: string) {
       "Registration is closed",
       "This event is full",
       "This ticket can no longer be cancelled",
+      "This event was cancelled",
     ];
     return safe.includes(message ?? "")
       ? `${message}.`

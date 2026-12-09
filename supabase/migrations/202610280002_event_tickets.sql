@@ -1,4 +1,4 @@
--- Apply after schema.sql and 202610280001_officer_event_mcp.sql.
+-- Apply after 202610270001_base_schema.sql and 202610280001_officer_event_mcp.sql.
 alter table public.profiles add column if not exists membership_number bigint generated always as identity;
 create unique index if not exists profiles_membership_number_key on public.profiles(membership_number);
 

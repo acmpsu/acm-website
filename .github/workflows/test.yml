@@ -3,8 +3,8 @@ name: Test
 # node:test over tests/*.test.ts.
 #
 # No database service, container or secret here: PGlite runs Postgres in-process
-# and loads supabase/schema.sql plus the migrations, so the suite exercises the
-# real row-level security policies locally to the runner.
+# and applies supabase/migrations in filename order, as Supabase preview branches
+# do, so the suite exercises the real row-level security policies on the runner.
 #
 # The job always runs to completion and always reports a status. A docs-only
 # change skips the STEPS, not the job.
