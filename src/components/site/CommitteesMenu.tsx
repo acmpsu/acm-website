@@ -6,7 +6,7 @@ import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { ChevronDown } from "lucide-react";
 
 import { buttonClass } from "@/components/ui/Button";
-import { COMMITTEES } from "@/lib/constants";
+import { COMMITTEES, PAGE_TRANSITION } from "@/lib/constants";
 import styles from "./site.module.css";
 
 /**
@@ -96,6 +96,7 @@ export function CommitteesMenu() {
                 <Link
                   href={`/committees#${committee.id}`}
                   data-menu-item
+                  transitionTypes={PAGE_TRANSITION}
                   className={styles.menuItem}
                   onClick={() => setOpen(false)}
                 >

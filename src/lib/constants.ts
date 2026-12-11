@@ -22,6 +22,9 @@ export const SPONSOR_US_LINK: NavLink = {
   href: "/sponsor",
 };
 
+/** Transition type for site link navigations; SiteShell crossfades the page on it (form actions don't). */
+export const PAGE_TRANSITION = ["page"];
+
 export const FOOTER_NAV: NavLink[] = [
   { label: "About ACM", href: "/#about" },
   { label: "Sponsors", href: "/#sponsors" },

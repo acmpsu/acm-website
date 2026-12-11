@@ -1,5 +1,6 @@
 import Image from "next/image";
 
+import { ScrollDrift } from "./ScrollDrift";
 import styles from "./ds.module.css";
 
 const ART = {
@@ -13,7 +14,7 @@ type CloudsProps = {
   art?: keyof typeof ART;
   /** Gentle float loop; off under prefers-reduced-motion. */
   drift?: boolean;
-  /** Travel right to left as the section scrolls past (where scroll timelines are supported). */
+  /** Glide in from the right as it scrolls into view (spring-smoothed, see ScrollDrift). */
   scroll?: boolean;
   sizes: string;
   className?: string;
@@ -29,7 +30,7 @@ export function Clouds({
   className,
   priority,
 }: CloudsProps) {
-  return (
+  const image = (
     <Image
       src={ART[art]}
       alt=""
@@ -41,11 +42,16 @@ export function Clouds({
       className={[
         styles.clouds,
         drift && styles.drift,
-        scroll && styles.scrollDrift,
-        className,
+        scroll ? styles.fill : className,
       ]
         .filter(Boolean)
         .join(" ")}
     />
+  );
+  // Scrolling clouds move a wrapper, so it takes the placement class.
+  return scroll ? (
+    <ScrollDrift className={className}>{image}</ScrollDrift>
+  ) : (
+    image
   );
 }

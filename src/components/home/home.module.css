@@ -28,9 +28,6 @@
 .hero {
   --pane-h: 1.6;
 }
-.about {
-  --pane-h: 1.1;
-}
 .partners,
 .contact {
   --pane-h: 1.25;
@@ -38,7 +35,6 @@
 
 @media (max-width: 767px) {
   .hero,
-  .about,
   .partners,
   .contact {
     --pane-h: 1;
@@ -240,15 +236,14 @@
 
 /* ===== About (50:424) ===== */
 .about {
+  --pane-h: 0;
   position: relative;
   isolation: isolate;
   overflow: clip; /* not hidden: that would break scroll-linked animations inside */
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  gap: clamp(2rem, 4vw, 72px);
-  /* The top band belongs to the vine; heading, copy and logos are centered below it. */
-  padding-block: clamp(9rem, 17vw, 320px) clamp(2.5rem, 4vw, 72px);
+  /* Clear the hanging leaves; reserve the bottom strip for the next panel's overlap. */
+  padding-block: calc(20vw + var(--ds-gap-md)) var(--stack-overlap, 0px);
   border-radius: var(--ds-radius-section) var(--ds-radius-section) 0 0;
   background: linear-gradient(to bottom, var(--ds-grey-95), #fff);
   color: var(--ds-azure-25);
@@ -259,27 +254,12 @@
   position: absolute;
   z-index: -1;
   top: -6.93vw;
-  left: -10.08vw;
+  left: 50%;
   width: 107.7vw;
   max-width: none;
   height: auto;
-  transform: rotate(0.19deg);
-  transform-origin: 50% 0;
+  transform: translateX(-50%);
   pointer-events: none;
-  animation: garland-sway 9s ease-in-out infinite;
-}
-
-/* The vine sways gently on its anchor points. */
-@keyframes garland-sway {
-  0%,
-  100% {
-    rotate: 0deg;
-    translate: 0 0;
-  }
-  50% {
-    rotate: -0.6deg;
-    translate: 0 8px;
-  }
 }
 
 .aboutIntro {
@@ -311,6 +291,7 @@
 
 .carouselWrap {
   position: relative;
+  padding-block: calc(var(--ds-gap-lg) + var(--ds-gap-md));
 }
 
 .logoCarousel {
@@ -326,7 +307,7 @@
 
 .logoLink {
   display: block;
-  width: clamp(150px, 18vw, 340px);
+  width: clamp(190px, 23vw, 440px);
   border-radius: var(--ds-radius-sm);
 }
 
@@ -339,35 +320,6 @@
 .logoLink:focus-visible {
   outline: 2px solid var(--ds-azure-25);
   outline-offset: 4px;
-}
-
-.carouselControls {
-  display: flex;
-  justify-content: flex-end;
-  gap: 8px;
-  margin-top: clamp(1rem, 2vw, 28px);
-  padding-inline: 8%;
-}
-
-.carouselButton {
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  border: 1px solid rgb(28 72 102 / 0.2);
-  border-radius: var(--ds-radius-pill);
-  background: rgb(255 255 255 / 0.7);
-  color: var(--ds-azure-25);
-  cursor: pointer;
-  transition: background-color var(--ds-duration-micro) var(--ds-ease);
-}
-
-.carouselButton:hover {
-  background: #fff;
-}
-.carouselButton:focus-visible {
-  outline: 2px solid var(--ds-azure-25);
-  outline-offset: 2px;
 }
 
 /* ===== Partners (50:744) ===== */
@@ -756,12 +708,11 @@
    centered as one block in the space under it. */
 @media (max-width: 1023px), (orientation: portrait) and (max-width: 1366px) {
   .about {
-    gap: 2.25rem;
-    padding-block: calc(var(--site-header-height) + 30vw) 3rem;
+    padding-block: calc(var(--site-header-height) + 30vw + var(--ds-gap-md))
+      var(--stack-overlap, 0px);
   }
   .garland {
     top: calc(var(--site-header-height) - 8vw);
-    left: -25vw;
     width: 150vw;
   }
   .aboutIntro {
@@ -775,20 +726,15 @@
     display: inline;
   }
   .logoLink {
-    width: clamp(170px, 40vw, 260px);
-  }
-  .carouselControls {
-    justify-content: center;
-    margin-top: 1.5rem;
+    width: clamp(200px, 48vw, 320px);
   }
 }
 
 @media (max-width: 639px) {
   .about {
-    padding-top: calc(var(--site-header-height) + 46vw);
+    padding-top: calc(var(--site-header-height) + 46vw + var(--ds-gap-md));
   }
   .garland {
-    left: -42vw;
     width: 184vw;
   }
 }
@@ -819,8 +765,7 @@
     transition: none;
   }
   .cloudsLeft,
-  .cloudsRight,
-  .garland {
+  .cloudsRight {
     animation: none;
   }
   .window:hover,

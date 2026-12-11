@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { ButtonHTMLAttributes, ReactNode } from "react";
 
+import { PAGE_TRANSITION } from "@/lib/constants";
 import styles from "./ds.module.css";
 
 /**
@@ -57,7 +58,12 @@ export function Button({
         {children}
       </a>
     ) : (
-      <Link href={href} className={classes} aria-current={current}>
+      <Link
+        href={href}
+        className={classes}
+        aria-current={current}
+        transitionTypes={PAGE_TRANSITION}
+      >
         {children}
       </Link>
     );

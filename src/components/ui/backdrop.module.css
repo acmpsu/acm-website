@@ -4,6 +4,10 @@
   position: relative;
   isolation: isolate;
   overflow: hidden;
+  /* At least one screen, so the photo reaches the bottom on tall windows (the page has no
+     footer below it). lvh: still full when a phone browser hides its toolbar. */
+  min-height: 100svh;
+  min-height: 100lvh;
   padding: calc(var(--page-top, 0px) + clamp(1.5rem, 2vw, 2.5rem)) 1rem
     clamp(4rem, 10vw, 12rem);
   background: var(--ticket-ink);

@@ -8,6 +8,7 @@ Exported from the ACM Figma file `HFRT30R89UUHyUL5GaTfSh`, frame
 - `sparkles/*.svg`: the 33 sparkle shapes of `122:64`; their 51 positions and
   opacities live in `src/components/home/heroSparkles.ts`.
 - `about-garland.png`: vine garland above About (`462:85`).
+- `about-garland-v2.png`: user-supplied refined transparent garland (2000 × 667), used above About; the original is retained for comparison.
 - `logos/*.png`: committee wordmarks from the About carousel (`50:483`). Only the six
   current committees are used (the Figma also shows retired ones).
 - `partners/*.png`: partner marks (`160:61`–`160:65`).

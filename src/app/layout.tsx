@@ -1,7 +1,14 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
+import Script from "next/script";
+import { ViewTransition } from "react";
 import "./globals.css";
 import { ticketMono } from "@/components/tickets/typography";
+
+// Site link navigations (tagged with PAGE_TRANSITION) crossfade the page; anything else, like
+// a form action re-rendering it, doesn't animate. It sits here, above every route group's
+// layout, so moving between groups animates too. CSS: `.page-fade` in globals.css.
+const PAGE = { page: "page-fade", default: "none" };
 
 // Fonts are self-hosted (src/app/fonts) rather than loaded with next/font/google, whose
 // build-time download intermittently fails under Turbopack. See src/app/fonts/README.md.
@@ -64,7 +71,14 @@ export default function RootLayout({
       lang="en"
       className={`${plusJakarta.variable} ${geistMono.variable} ${redHatDisplay.variable} ${instrumentSerif.variable} ${ibmPlexMono.variable} ${ticketMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col">
+        <ViewTransition default={PAGE}>{children}</ViewTransition>
+        <Script
+          src="https://cloud.umami.is/script.js"
+          data-website-id="fb7ea327-688b-4446-bb26-e109772c46ea"
+          strategy="afterInteractive"
+        />
+      </body>
     </html>
   );
 }

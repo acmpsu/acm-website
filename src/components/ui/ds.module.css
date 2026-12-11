@@ -248,33 +248,10 @@
   }
 }
 
-/* Clouds glide in from off-screen right as their section scrolls into view. It animates
-   `transform`, so it composes with the `translate` float above. */
-@supports (animation-timeline: view()) {
-  .scrollDrift {
-    animation: ds-scroll-drift linear both;
-    animation-timeline: view();
-    animation-range: entry 0% entry 100%;
-  }
-
-  .drift.scrollDrift {
-    animation:
-      ds-scroll-drift linear both,
-      ds-cloud-drift 12s ease-in-out infinite;
-    animation-timeline: view(), auto;
-    animation-range:
-      entry 0% entry 100%,
-      normal;
-  }
-}
-
-@keyframes ds-scroll-drift {
-  from {
-    transform: translateX(75vw);
-  }
-  to {
-    transform: none;
-  }
+/* Fills a wrapper that places it (ScrollDrift moves the wrapper). */
+.fill {
+  display: block;
+  width: 100%;
 }
 
 @media (max-width: 639px) {
@@ -295,8 +272,7 @@
   .button:hover {
     transform: none !important;
   }
-  .drift,
-  .scrollDrift {
+  .drift {
     animation: none !important;
   }
 }

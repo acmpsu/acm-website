@@ -9,11 +9,11 @@ export function AboutSection() {
   return (
     <section aria-labelledby="about-heading" className={styles.about}>
       <Image
-        src="/resources/home/about-garland.png"
+        src="/resources/home/about-garland-v2.png"
         alt=""
-        width={2172}
-        height={724}
-        sizes="108vw"
+        width={2000}
+        height={667}
+        sizes="(max-width: 639px) 184vw, (max-width: 1023px) 150vw, (orientation: portrait) and (max-width: 1366px) 150vw, 108vw"
         className={styles.garland}
       />
 

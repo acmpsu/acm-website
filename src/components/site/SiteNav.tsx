@@ -15,6 +15,7 @@ import {
   EVENTS_LINK,
   JOIN_LINK,
   MEET_US_LINK,
+  PAGE_TRANSITION,
   PRIMARY_NAV,
   SPONSOR_US_LINK,
   type NavLink,
@@ -124,6 +125,7 @@ export function SiteNav({ account }: { account: NavAccount | null }) {
               href={link.href}
               aria-current={current(link.href)}
               className={styles.sheetLink}
+              transitionTypes={PAGE_TRANSITION}
             >
               {link.label}
             </Link>
@@ -134,12 +136,13 @@ export function SiteNav({ account }: { account: NavAccount | null }) {
   );
 
   return (
-    <header className={styles.header}>
+    <header className={styles.header} data-site-header>
       <div className={styles.bar}>
         <Link
           href="/"
           className={styles.brand}
           aria-label="Penn State ACM home"
+          transitionTypes={PAGE_TRANSITION}
         >
           <Image
             src="/logos/acm.png"

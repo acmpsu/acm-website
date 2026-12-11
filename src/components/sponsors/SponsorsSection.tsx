@@ -14,7 +14,7 @@ export function SponsorsSection() {
     <section aria-labelledby="sponsors-heading" className={styles.section}>
       <Clouds drift scroll sizes="72vw" className={styles.clouds} />
 
-      <div className={styles.content}>
+      <div className={`${styles.content} ${styles.headingBlock}`}>
         <h2 id="sponsors-heading" className={styles.heading}>
           Our Sponsors{" "}
           <span className={styles.flourish} aria-hidden="true">
@@ -31,7 +31,7 @@ export function SponsorsSection() {
               <SponsorLogo
                 sponsor={sponsor}
                 surface="dark"
-                sizes="(min-width: 1280px) 540px, 36vw"
+                sizes="(min-width: 1280px) 480px, 270px"
                 className={styles.logo}
               />
             </li>
@@ -45,7 +45,7 @@ export function SponsorsSection() {
               <SponsorLogo
                 sponsor={sponsor}
                 surface="dark"
-                sizes="(min-width: 1280px) 540px, 36vw"
+                sizes="(min-width: 1280px) 480px, 270px"
                 className={styles.logo}
                 decorative
               />
